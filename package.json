@@ -2,6 +2,7 @@
   "name": "codenames-slovak",
   "private": true,
   "version": "1.0.0",
+  "description": "Play Codenames in Slovak and learn the words: two photos become one colour-coded bilingual board, read entirely on your phone.",
   "type": "module",
   "engines": {
     "node": ">=20"

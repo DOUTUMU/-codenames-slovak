@@ -17,7 +17,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return
   e.respondWith((async () => {
     const cache = await caches.open(CACHE)
-    const page = e.request.mode === 'navigate'
+    const page = e.request.mode === 'navigate' && url.pathname === new URL('./', location).pathname
     const saved = await cache.match(page ? './' : e.request)
     // Built files and the engine never change under the same name. Everything else is fetched fresh when online.
     if (saved && /\/(assets|ocr)\//.test(url.pathname)) return saved
