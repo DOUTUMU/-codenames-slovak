@@ -8,9 +8,9 @@ Everything runs on the phone. There is no paid API, no account and no key, the p
 - **Practise**: sets of 10 flashcards. Words you know come back after 1, 3, 7, 14, then 30 days.
 - **Words**: everything you've met so far. It starts with the 148 words from our first six boards.
 
-## Put it online (Vercel)
+## Put it online (GitHub Pages)
 
-In Vercel, choose **Add New > Project**, import this repo and deploy. The default settings work and there is nothing to configure. Open the site on your phone and add it to your home screen.
+In this repo, open **Settings > Pages** and set **Source** to **GitHub Actions**. Every change to `main` is then tested and published to <https://doutumu.github.io/-codenames-slovak/>. Open that address on your phone and add it to your home screen.
 
 The first round needs a connection, to download the text reader (about 6 MB).
 
