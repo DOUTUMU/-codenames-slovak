@@ -55,12 +55,14 @@ export async function readWords(pixels, corners, labels, words) {
   catch { throw new Error('The text reader could not load. It needs a connection the first time you use it.') }
 
   const slots = fillGaps(corners, place(corners, labels))
-  const best = Array(25).fill(null).map(() => ({ word: null, score: 0, text: '' }))
+  const best = Array(25).fill(null).map(() => ({ word: null, score: 0 }))
+  const seen = { true: [], false: [] } // the latest raw text of each card, by reading direction
   const read = async (list, flipped) => {
     const texts = await readLabels(worker, pixels, list.map((i) => slots[i]), flipped)
     return list.map((i, n) => {
-      const m = { ...match(texts[n], words), text: texts[n] }
-      if (m.score > best[i].score || (!best[i].word && !m.word && m.text.length > best[i].text.length)) best[i] = m
+      const m = match(texts[n], words)
+      if (texts[n]) seen[flipped][i] = texts[n]
+      if (m.score > best[i].score) best[i] = m
       return m.score
     }).reduce((a, b) => a + b, 0)
   }
@@ -75,7 +77,8 @@ export async function readWords(pixels, corners, labels, words) {
     if (best[i].score <= 0.95) await read([i], !flipped)
   }
 
-  return best.map(({ word, score, text }) => (word
+  // A word that isn't on the list is shown as read in the direction most cards face; the other way up it's gibberish.
+  return best.map(({ word, score }, i) => (word
     ? { sk: word.sk, en: word.en, note: word.note, sure: score > 0.95 }
-    : { sk: text.toLocaleUpperCase('sk').replace(/[^\p{Lu}]/gu, '') || '?', en: '', note: '', sure: false }))
+    : { sk: (seen[flipped][i] ?? seen[!flipped][i] ?? '').toLocaleUpperCase('sk').replace(/[^\p{Lu}]/gu, '') || '?', en: '', note: '', sure: false }))
 }
