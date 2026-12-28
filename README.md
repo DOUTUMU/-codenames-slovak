@@ -33,10 +33,11 @@ It began on a Christmas evening with a Slovak edition of the game. Photos of the
 | Tab | What it's for |
 |---|---|
 | **Board** | Tap a card for its meaning, a note on double meanings, and how it sounds. Mark it guessed, or correct it. *Hide colours* before showing your phone to a teammate. |
+| **Clue** | Type or dictate an English word and get the Slovak, split by meaning. It warns you when a clue is too close to a word on the table. |
 | **Practise** | Flashcards, ten at a time. |
 | **Words** | Every word you've met. It starts with the 148 from our first six boards. |
 
-To keep it on your phone, open the link and choose **Add to Home Screen**. The first round downloads the text reader (about 6 MB). After that it works offline.
+To keep it on your phone, open the link and choose **Add to Home Screen**. The first round downloads the text reader (about 6 MB). After that it works offline, apart from online clue lookups.
 
 ## How it works
 
@@ -81,6 +82,12 @@ The game's own rules help here. Every key card has 9 squares for one team, 8 for
 
 Practise uses **spaced repetition**: each time you know a word, it waits longer before coming back (1, 3, 7, 14, then 30 days). Miss it and it starts again. Recalling something just before you'd forget it is what makes it last, so your time goes to the words you find hard.
 
+### 6. Give a clue
+
+English words often have several Slovak ones: *spring* is **jar** (season), **pružina** (coil) or **prameň** (water). A plain translator tends to pick one without telling you, and in this game that loses the round. So the app has its own list of about 2,300 clue words, with each meaning labelled.
+
+If a word isn't on the list, you can look it up with [MyMemory](https://mymemory.translated.net), a free online service. The app translates the answer back into English, so a wrong meaning is easy to spot. The free allowance is shared between everyone on the same internet address and can run out, so there's also a link to Google Translate.
+
 ## Why it's built this way
 
 **Why not use an AI model?** The first version was built to send each photo to a large language model, which is flexible and quick to build with. But that would cost money every round, need a secret key and a server to protect it, and send photos of the table over the internet.
@@ -97,6 +104,8 @@ The job turned out to be narrow: printed capitals, a limited set of words, four 
 | Effort to build | Low | Higher |
 
 The last two rows are the price of this choice.
+
+**Why a big list for clues, but a small one for cards?** The two jobs fail in different ways. A photo can be misread, so every extra word on the card list is another chance to pick the wrong one. A clue is typed, so a longer list only helps.
 
 **Why a website and not an App Store app?** One version runs on iPhone and Android, with no store, review or fee. A browser can use photos, work offline and sit on the home screen, which is all this needs.
 
@@ -117,6 +126,8 @@ The last two rows are the price of this choice.
 | `lib/game.js` | Checks the colours and schedules the flashcards |
 | `lib/starter.js` | The 148 words we've met |
 | `lib/dictionary.js` | About 500 more that are likely to turn up |
+| `lib/clues.js` | About 2,300 English clue words with their Slovak meanings |
+| `lib/clue.js` | Finds a clue and checks it against the table |
 | `src/` | The screens. `reader.js` connects the photo, the text reader and the matching |
 | `public/sw.js` | Keeps a copy on the phone, for offline use |
 | `scripts/copy-ocr.js` | Puts the text reader next to the app when it's built |
@@ -155,6 +166,8 @@ npm test        # run the checks
 
 - Strong glare can hide a word. Move the lamp or fix the card by hand.
 - Take both photos from the same side of the table. If the colours don't line up, tap **Turn colours**.
+- Looking up a clue online sends that one word to MyMemory or Google. Photos are never sent.
+- The clue check looks at spelling, not meaning. Your group has the final say on what's allowed.
 - Progress and added words live in one browser on one phone. Clearing its site data erases them.
 - The translations were written with AI help and haven't been checked by a native speaker. Corrections are welcome.
 

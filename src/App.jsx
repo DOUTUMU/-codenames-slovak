@@ -4,6 +4,7 @@ import starter from '../lib/starter.js'
 import { addWords, LEARNED_BOX, session } from '../lib/game.js'
 import { useStored } from './device.js'
 import Board from './Board.jsx'
+import Clue from './Clue.jsx'
 import NewRound from './NewRound.jsx'
 import { Practise, Words } from './Learn.jsx'
 
@@ -29,11 +30,12 @@ export default function App() {
         {tab === 'board' && (board && !adding
           ? <Board board={board} known={known} setBoard={setBoard} setDeck={setDeck} onNew={() => setAdding(true)} />
           : <NewRound known={known} onCancel={board && (() => setAdding(false))} onDone={startRound} />)}
+        {tab === 'clue' && <Clue known={known} board={board} />}
         {tab === 'practise' && <Practise deck={deck} setDeck={setDeck} />}
         {tab === 'words' && <Words words={words} learned={words.filter((w) => w.box >= LEARNED_BOX).length} />}
       </main>
       <nav>
-        {[['board', 'Board'], ['practise', 'Practise'], ['words', 'Words']].map(([id, label]) => (
+        {[['board', 'Board'], ['clue', 'Clue'], ['practise', 'Practise'], ['words', 'Words']].map(([id, label]) => (
           <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
             {label}{id === 'practise' && session(deck, Date.now()).length > 0 && tab !== id && <i className="dot" />}
           </button>

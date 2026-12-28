@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { rotateKey, keyProblem, startingTeam, addWords, answer, session } from '../lib/game.js'
 import starter from '../lib/starter.js'
+import clues from '../lib/clues.js'
+import { clash, clueList, findClue } from '../lib/clue.js'
 import dictionary from '../lib/dictionary.js'
 import { match } from '../lib/match.js'
 import { centres, findKeyCorners, readKey } from '../lib/vision.js'
@@ -71,4 +73,32 @@ test('finds and reads the key card in bright and dim light', () => {
     found.forEach((p, i) => assert.ok(Math.hypot(p.x - corners[i].x, p.y - corners[i].y) < 12))
     assert.deepEqual(readKey(photo, found), KEY)
   }
+})
+
+test('clue list is well formed', () => {
+  assert.equal(new Set(clues.map((c) => c.en.toLowerCase())).size, clues.length)
+  assert.deepEqual(clues.filter((c) => !c.en || !c.options.length || c.options.some((o) => !o.sk || (c.options.length > 1 && !o.sense))), [])
+})
+
+test('finds clues by meaning, in any form, and from the card words', () => {
+  const list = clueList(clues, [...starter, ...dictionary])
+  const sk = (text) => findClue(text, list).entry?.options.map((o) => o.sk)
+  assert.deepEqual(sk('spring'), ['jar', 'pružina', 'prameň'])
+  assert.deepEqual(sk('The Dogs'), ['pes'])
+  assert.deepEqual(sk('swimming'), ['plávanie'])
+  assert.deepEqual(sk('stopped'), ['zastaviť'])
+  assert.deepEqual(sk('beijing'), ['Peking'])
+  assert.equal(sk('xylophone'), undefined)
+  assert.equal(sk(' '), undefined)
+  assert.ok(findClue('straw', list).similar.some((c) => c.en === 'strawberry'))
+})
+
+test('warns about clues too close to a word on the table', () => {
+  const on = (clue, ...cards) => clash(clue, cards.map((sk) => ({ sk })))?.sk
+  assert.equal(on('sneh', 'SNEH'), 'SNEH')
+  assert.equal(on('snehuliak', 'SNEH'), 'SNEH')
+  assert.equal(on('školský', 'ŠKOLA'), 'ŠKOLA')
+  assert.equal(on('zima', 'SNEH', 'ĽAD'), undefined)
+  assert.equal(on('pestrý', 'PES'), undefined)
+  assert.equal(on('kapitán', 'KAPUSTA'), undefined)
 })
