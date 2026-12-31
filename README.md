@@ -58,7 +58,7 @@ flowchart TD
 
 To a computer, a photo is only a list of coloured dots. The app looks for patches that are bright, almost colourless and wider than they are tall: the white labels. Wood is orange-brown, so it drops out.
 
-Lamp light spoils any single definition of "white", so the app tries seven and keeps the cleanest result for each card. It then fits a 5 by 5 grid through the labels, allowing for a camera held at an angle. That also tells it where to look for a label hidden by glare.
+Lamp light spoils any single definition of "white", so the app tries several, with and without the lamp's yellow tint, and keeps the cleanest result for each card. It then fits a 5 by 5 grid through the labels, allowing for a camera held at an angle. That also tells it where to look for a label hidden by glare.
 
 ### 2. Read the letters
 

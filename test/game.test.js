@@ -66,7 +66,7 @@ function drawKey(key, light) {
 }
 
 test('finds and reads the key card in bright and dim light', () => {
-  for (const light of [1, 0.6]) {
+  for (const light of [1, 0.6, 0.28]) {
     const { photo, corners } = drawKey(KEY, light)
     const found = findKeyCorners(photo)
     assert.ok(found, `not found at ${light}`)
